@@ -82,10 +82,11 @@ const GRAMMAR = {
 "0.6": [{
   id: "numbers", game: "q0", ua: "Числа 0–100", en: "Numbers 0–100", es: "Números 0–100",
   rule: {
-    en: "11–19 end in <b>-надцять</b> (one-on-ten): одинадцять, дванадцять… Tens end in <b>-дцять</b> or <b>-десят</b>: двадцять, тридцять, п'ятдесят. Exceptions: <b>сорок</b> (40), <b>дев'яносто</b> (90), <b>сто</b> (100). Then just add: двадцять один.",
-    es: "Del 11 al 19 terminan en <b>-надцять</b> («uno sobre diez»): одинадцять, дванадцять… Las decenas terminan en <b>-дцять</b> o <b>-десят</b>: двадцять, тридцять, п'ятдесят. Excepciones: <b>сорок</b> (40), <b>дев'яносто</b> (90), <b>сто</b> (100). Luego se suma: двадцять один."
+    en: "Look at the endings: 11–19 end in <span class=e-n>-надцять</span>, 20 and 30 in <span class=e-d>-дцять</span>, 50–80 in <span class=e-ds>-десят</span>. Exceptions: <span class=e-x>сорок, дев'яносто, сто</span>. Then just add: 21 = двадцять один, 35 = тридцять п'ять.",
+    es: "Fíjate en las terminaciones: del 11 al 19 <span class=e-n>-надцять</span>, 20 y 30 <span class=e-d>-дцять</span>, del 50 al 80 <span class=e-ds>-десят</span>. Excepciones: <span class=e-x>сорок, дев'яносто, сто</span>. Luego se suma: 21 = двадцять один, 35 = тридцять п'ять."
   },
-  table: [["13", "тринадцять"], ["30", "тридцять"], ["14", "чотирнадцять"], ["40", "сорок"], ["19", "дев'ятнадцять"], ["90", "дев'яносто"]],
+  rich: true,
+  table: [["<span class=gn>11</span>", "оди<span class=e-n>надцять</span>", "<span class=gn>10</span>", "десять"], ["<span class=gn>12</span>", "два<span class=e-n>надцять</span>", "<span class=gn>20</span>", "два<span class=e-d>дцять</span>"], ["<span class=gn>13</span>", "три<span class=e-n>надцять</span>", "<span class=gn>30</span>", "три<span class=e-d>дцять</span>"], ["<span class=gn>14</span>", "чотир<span class=e-n>надцять</span>", "<span class=gn>40</span>", "<span class=e-x>сорок</span>"], ["<span class=gn>15</span>", "п'ят<span class=e-n>надцять</span>", "<span class=gn>50</span>", "п'ят<span class=e-ds>десят</span>"], ["<span class=gn>16</span>", "шіст<span class=e-n>надцять</span>", "<span class=gn>60</span>", "шіст<span class=e-ds>десят</span>"], ["<span class=gn>17</span>", "сім<span class=e-n>надцять</span>", "<span class=gn>70</span>", "сім<span class=e-ds>десят</span>"], ["<span class=gn>18</span>", "вісім<span class=e-n>надцять</span>", "<span class=gn>80</span>", "вісім<span class=e-ds>десят</span>"], ["<span class=gn>19</span>", "дев'ят<span class=e-n>надцять</span>", "<span class=gn>90</span>", "<span class=e-x>дев'яносто</span>"], ["", "", "<span class=gn>100</span>", "<span class=e-x>сто</span>"]],
   cmp: {
     en: "Like thir<b>teen</b> and thir<b>ty</b>: listen carefully to -надцять (teen) and -дцять (ty).",
     es: "Cuidado con trece y treinta: тринадцять (13) y тридцять (30) se parecen mucho."

@@ -321,6 +321,8 @@ html{touch-action:manipulation}
 .gt{border-collapse:collapse;width:100%;margin:6px 0 10px;font-size:15px}
 .gt td,.gt th{border:1px solid var(--line);padding:6px 8px;text-align:left}
 .gt th{color:var(--muted);font-weight:600;font-size:13px}
+.gt .gn{color:var(--muted);font-weight:600;width:2.6em}
+.e-n{color:#f07a2b;font-weight:700}.e-d{color:#2fa65a;font-weight:700}.e-ds{color:#3d8bfd;font-weight:700}.e-x{color:#a86ad8;font-weight:700}
 .gex{display:flex;gap:10px;align-items:center;margin:6px 0}
 .gex b{display:block;font-weight:600}
 .gex span{color:var(--muted);font-size:14px}

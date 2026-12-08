@@ -1181,7 +1181,7 @@ function gOrder(box, l, Q, K){
    ===================================================================== */
 function gTopic(t, code){
   const lg = LANG === "es" ? "es" : "en";
-  const tbl = t.table ? `<table class="gt">${t.table.map((r, i) => `<tr>${r.map(c => i === 0 && t.table[0][0] === "" ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "";
+  const tbl = t.table ? `<table class="gt">${t.table.map((r, i) => `<tr>${r.map(c => i === 0 && t.table[0][0] === "" ? `<th>${esc(c)}</th>` : `<td>${t.rich ? c : esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "";
   const ex = (t.ex || []).map(([ua, en, es]) => `<div class="gex">${ukVoice ? `<button class="gsay" data-say="${esc(ua)}" aria-label="Listen">🔊</button>` : ""}<div><b>${esc(ua)}</b><span>${esc(lg === "es" ? es : en)}</span></div></div>`).join("");
   return `<div class="gtopic" id="gt-${t.id}">
     <h3>${esc(t.ua)} <small>${esc(t[lg])}</small></h3>
