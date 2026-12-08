@@ -70,8 +70,8 @@ const GRAMMAR = {
 }, {
   id: "jobs-f", game: "pairs", ua: "Він → вона: професії", en: "Male and female jobs", es: "Profesiones: masculino y femenino",
   rule: {
-    en: "Many jobs add <b>-ка</b> for a woman: лікар → лікарка, студент → студентка. After к the ending is <b>-чка</b>: співак → співачка.",
-    es: "Muchas profesiones añaden <b>-ка</b> para una mujer: лікар → лікарка, студент → студентка. Si termina en к, se dice <b>-чка</b>: співак → співачка."
+    en: "Many jobs add <b>-ка</b> for a woman: лікар → лікарка, студент → студентка. After к the ending is <b>-чка</b>: співак → співачка. Some take <b>-иця</b> or <b>-иня</b>: художник → художниця, політик → політикиня, історик → історикиня, математик → математикиня. And інженер → інженерка.",
+    es: "Muchas profesiones añaden <b>-ка</b> para una mujer: лікар → лікарка, студент → студентка. Si termina en к, se dice <b>-чка</b>: співак → співачка. Otras toman <b>-иця</b> o <b>-иня</b>: художник → художниця, політик → політикиня, історик → історикиня, математик → математикиня. Y інженер → інженерка."
   },
   table: [["лікар", "лікарка"], ["вчитель", "вчителька"], ["журналіст", "журналістка"], ["співак", "співачка"], ["актор", "актриса"]],
   cmp: {
