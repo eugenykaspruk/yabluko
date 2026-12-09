@@ -318,8 +318,8 @@ async function loadMe(user){
   }
   const [u, c, g] = await Promise.all([
     sb.from("unlocks").select("lesson,unlocked_at").eq("student_id", me.id),
-    sb.from("cards").select("*").eq("student_id", me.id),
-    sb.from("progress").select("lesson,game,best").eq("student_id", me.id),
+    fetchAll(() => sb.from("cards").select("*").eq("student_id", me.id).order("word_id")),
+    fetchAll(() => sb.from("progress").select("lesson,game,best").eq("student_id", me.id).order("lesson").order("game")),
   ]);
   if (u.error || c.error || g.error) { $("#app").innerHTML = `<p class="status">${I2("Не вдалося завантажити", "Couldn't load your data. Refresh to try again.")}</p>`; return false; }
   unlocked = new Set(u.data.map(r => r.lesson).filter(c => BYCODE[c]));
@@ -1215,13 +1215,24 @@ function renderList(){
 /* =====================================================================
    TEACHER
    ===================================================================== */
+// Supabase returns at most 1000 rows per request, so big tables are read page by page.
+// mk() must build a fresh, ordered query each time (ordering keeps pages stable).
+async function fetchAll(mk){
+  let out = [];
+  for (let from = 0; ; from += 1000) {
+    const r = await mk().range(from, from + 999);
+    if (r.error) return r;
+    out = out.concat(r.data || []);
+    if (!r.data || r.data.length < 1000) return { data: out, error: null };
+  }
+}
 let T = null; // {students:[], unlocks:{}, progress:{}, cards:{}}
 async function loadTeacher(){
   const [p, u, g, c] = await Promise.all([
     sb.from("profiles").select("*").eq("role", "student").order("created_at"),
-    sb.from("unlocks").select("student_id,lesson"),
-    sb.from("progress").select("student_id,lesson,game,best,updated_at"),
-    sb.from("cards").select("student_id,word_id,box,due,lapses"),
+    fetchAll(() => sb.from("unlocks").select("student_id,lesson").order("student_id").order("lesson")),
+    fetchAll(() => sb.from("progress").select("student_id,lesson,game,best,updated_at").order("student_id").order("lesson").order("game")),
+    fetchAll(() => sb.from("cards").select("student_id,word_id,box,due,lapses").order("student_id").order("word_id")),
   ]);
   if (p.error || u.error || g.error || c.error) throw (p.error || u.error || g.error || c.error);
   T = { students: p.data, unlocks: {}, progress: {}, cards: {} };

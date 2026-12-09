@@ -627,7 +627,7 @@ const ES_WORDS = {
  "0.5:студент / студентка": "el estudiante / la estudiante",
  "0.5:журналіст / журналістка": "el periodista / la periodista",
  "0.5:офіціант / офіціантка": "el mesero / la mesera (camarero)",
- "0.5:інженер": "el ingeniero",
+ "0.5:інженер / інженерка": "el ingeniero / la ingeniera",
  "0.5:водій": "el conductor",
  "0.5:кухар": "el cocinero",
  "0.5:продавець": "el vendedor, el dependiente",
