@@ -376,3 +376,19 @@ textarea.kbtext:focus{outline:none;border-color:var(--ink)}
 .otile{border:2px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:18px;font-weight:500;box-shadow:0 2px 0 var(--line);touch-action:manipulation}
 .otile.used{visibility:hidden}
 .oalso{margin-top:6px;color:var(--muted);font-size:13.5px}
+
+/* Sol the bird */
+.sol{display:block;pointer-events:none;user-select:none}
+.sol-login{height:120px;margin:8px auto 6px}
+.gtopic{position:relative}
+.gtopic.first h3{padding-right:62px}
+.sol-teo{position:absolute;right:10px;top:-12px;height:64px}
+.gcmp{overflow:hidden}
+.sol-cmp{float:right;height:58px;margin:-4px -4px 4px 8px}
+.fb .sol-fb{display:inline-block;height:30px;width:auto;vertical-align:-9px;margin:-6px 6px -4px 0}
+.res{text-align:center}
+.sol-res{height:92px;margin:4px auto 8px}
+.empty .sol-res{height:92px;margin:0 auto 10px}
+.today.empty-t{align-items:center}
+.sol-empty{height:64px;flex:0 0 auto;margin-right:4px}
+.mode .sol-ic{height:30px;width:auto;display:inline-block}
