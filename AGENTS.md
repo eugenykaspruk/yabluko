@@ -131,3 +131,8 @@ languages: Ukrainian gradually replaces the explanation language. Teacher screen
 - Stress in feedback: docs/stress.js lists stressed answer words per lesson; SA(code, text) adds them in the feedback line
   only (answer buttons stay unstressed). Done for Unit 0 and 1.4; each form hand-checked (the ukrainian-word-stress
   tool is wrong on some forms, e.g. мене́, руки gen., double marks on роки/років).
+
+## Boards vs. app styling (Dec 2026)
+- The app uses the brand palette (navy #394F95, cream #FFEDD8, sand #F3B670, mint #81C6A3) and the Sol bird illustrations.
+- Miro boards are internal teaching material: keep their functional colours (yellow answer zones, green/blue/orange categories). Do NOT restyle boards to the brand palette.
+- Never edit lessons a student has already done on their personal board (Facundo, Zad…). Check for student stickies first; if in doubt, ask.
