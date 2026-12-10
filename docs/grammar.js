@@ -98,7 +98,8 @@ const GRAMMAR = {
     en: "The word for «year» depends on the last number: <b>1 → рік</b>, <b>2, 3, 4 → роки</b>, <b>5–20 and 0 → років</b>. Look at the last digit: 21 рік, 33 роки, 45 років. But 11–14 always take <b>років</b>.",
     es: "La palabra «año» depende del último número: <b>1 → рік</b>, <b>2, 3, 4 → роки</b>, <b>5–20 y 0 → років</b>. Mira la última cifra: 21 рік, 33 роки, 45 років. Pero 11–14 siempre llevan <b>років</b>."
   },
-  table: [["1, 21, 31, 41…", "рік"], ["2–4, 22–24, 32–34…", "роки"], ["5–20, 25–30, 35–40…", "років"]],
+  rich: true, head: true,
+  table: {en: [["<span class=e-n>…1</span>", "<span class=e-d>…2 · …3 · …4</span>", "<span class=e-ds>…5 – …0</span>"], ["1, 21, 31, 101…<br><small>except 11</small>", "2, 3, 4, 22, 33, 44…<br><small>except 12–14</small>", "5–9, 10, 20, 25, 30…<br><small>+ 11–19 (-надцять)</small>"], ["<b class=e-n>рік</b>", "<b class=e-d>роки</b>", "<b class=e-ds>років</b>"]], es: [["<span class=e-n>…1</span>", "<span class=e-d>…2 · …3 · …4</span>", "<span class=e-ds>…5 – …0</span>"], ["1, 21, 31, 101…<br><small>excepto 11</small>", "2, 3, 4, 22, 33, 44…<br><small>excepto 12–14</small>", "5–9, 10, 20, 25, 30…<br><small>+ 11–19 (-надцять)</small>"], ["<b class=e-n>рік</b>", "<b class=e-d>роки</b>", "<b class=e-ds>років</b>"]]},
   cmp: {
     en: "English only has year / years. Ukrainian has three forms, chosen by the number.",
     es: "En español solo hay año / años. En ucraniano hay tres formas y las elige el número."
@@ -106,10 +107,11 @@ const GRAMMAR = {
 }, {
   id: "komu", game: "q1", ua: "Мені 20 років", en: "I'm 20: Мені 20 років", es: "Tengo 20 años: Мені 20 років",
   rule: {
-    en: "Age is said «to me 20 years»: the person is in the «to whom» form.",
-    es: "La edad se dice «a mí 20 años»: la persona va en la forma «a quién»."
+    en: "Name and age use two different forms: <b>Мене</b> звати Анна (from 0.4), but <b>Мені</b> 20 років: «to me 20 years», the «to whom» form.",
+    es: "El nombre y la edad usan dos formas distintas: <b>Мене</b> звати Анна (de la 0.4), pero <b>Мені</b> 20 років: «a mí 20 años», la forma «a quién»."
   },
-  table: [["я", "мені"], ["ти", "тобі"], ["він", "йому"], ["вона", "їй"], ["ми", "нам"], ["Ви / ви", "Вам / вам"], ["вони", "їм"]],
+  rich: true, head: true,
+  table: {en: [["", "мене … звати", "<span class=e-d>мені</span> … років", "literally"], ["я", "мене", "<b class=e-d>мені</b>", "to me"], ["ти", "тебе", "<b class=e-d>тобі</b>", "to you"], ["він", "його", "<b class=e-d>йому</b>", "to him"], ["вона", "її", "<b class=e-d>їй</b>", "to her"], ["ми", "нас", "<b class=e-d>нам</b>", "to us"], ["Ви / ви", "Вас / вас", "<b class=e-d>Вам / вам</b>", "to you"], ["вони", "їх", "<b class=e-d>їм</b>", "to them"]], es: [["", "мене … звати", "<span class=e-d>мені</span> … років", "literal"], ["я", "мене", "<b class=e-d>мені</b>", "a mí"], ["ти", "тебе", "<b class=e-d>тобі</b>", "a ti"], ["він", "його", "<b class=e-d>йому</b>", "a él"], ["вона", "її", "<b class=e-d>їй</b>", "a ella"], ["ми", "нас", "<b class=e-d>нам</b>", "a nosotros"], ["Ви / ви", "Вас / вас", "<b class=e-d>Вам / вам</b>", "a usted / a ustedes"], ["вони", "їх", "<b class=e-d>їм</b>", "a ellos"]]},
   ex: [["Скільки тобі років? — Мені двадцять два роки.", "How old are you? — I'm 22.", "¿Cuántos años tienes? — Tengo 22 años."]],
   cmp: {
     en: "Not «I am 20» but «to me 20 years». Learn мені, тобі, йому, їй as set words.",

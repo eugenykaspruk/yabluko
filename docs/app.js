@@ -84,6 +84,14 @@ function stressable(w){
 const HINT_UA = {
   "Match the number to the word.": "Знайди пару: число і слово.",
   "Choose the right word.": "Обери правильне слово.",
+  "Match each person to the form.": "Знайди пару: особа і форма.",
+  "Choose the right form after <b>у</b>.": "Обери правильну форму після <b>у</b>.",
+  "Click a male word, then its female partner.": "Натисни слово чоловічого роду, потім його пару жіночого роду.",
+  "Choose the right question word.": "Обери правильне питальне слово.",
+  "Make the sentence plural.": "Постав речення в множину.",
+  "Where is the capital?": "Де столиця?",
+  "Choose the right words.": "Обери правильні слова.",
+  "Who is it?": "Хто це?",
   "Who does this sport?": "Хто займається цим спортом?",
   "Which of these has no singular form?": "Яке з цих слів не має однини?",
   "Which language do they speak?": "Якою мовою вони розмовляють?",
@@ -1197,7 +1205,8 @@ function gOrder(box, l, Q, K){
    ===================================================================== */
 function gTopic(t, code){
   const lg = LANG === "es" ? "es" : "en";
-  const tbl = t.table ? `<table class="gt">${t.table.map((r, i) => `<tr>${r.map(c => i === 0 && t.table[0][0] === "" ? `<th>${esc(c)}</th>` : `<td>${t.rich ? c : esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "";
+  const TB = t.table && (Array.isArray(t.table) ? t.table : t.table[lg] || t.table.en);
+  const tbl = TB ? `<table class="gt">${TB.map((r, i) => `<tr>${r.map(c => i === 0 && (t.head || TB[0][0] === "") ? `<th>${t.rich ? c : esc(c)}</th>` : `<td>${t.rich ? c : esc(c)}</td>`).join("")}</tr>`).join("")}</table>` : "";
   const ex = (t.ex || []).map(([ua, en, es]) => `<div class="gex">${ukVoice ? `<button class="gsay" data-say="${esc(ua)}" aria-label="Listen">🔊</button>` : ""}<div><b>${esc(ua)}</b><span>${esc(lg === "es" ? es : en)}</span></div></div>`).join("");
   return `<div class="gtopic" id="gt-${t.id}">
     <h3>${esc(t.ua)} <small>${esc(t[lg])}</small></h3>
