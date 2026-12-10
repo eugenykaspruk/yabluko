@@ -84,6 +84,10 @@ function stressable(w){
 const HINT_UA = {
   "Match the number to the word.": "Знайди пару: число і слово.",
   "Choose the right word.": "Обери правильне слово.",
+  "Vowel or consonant?": "Голосний чи приголосний?",
+  "Is the word spelled right?": "Слово написане правильно?",
+  "Choose the right question.": "Обери правильне питання.",
+  "Choose the result.": "Обери результат.",
   "Match each person to the form.": "Знайди пару: особа і форма.",
   "Choose the right form after <b>у</b>.": "Обери правильну форму після <b>у</b>.",
   "Click a male word, then its female partner.": "Натисни слово чоловічого роду, потім його пару жіночого роду.",

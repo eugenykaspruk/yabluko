@@ -16,6 +16,17 @@ const GRAMMAR = {
     en: "Ukrainian is read almost exactly as it is written: one letter, one sound.",
     es: "Como en español, el ucraniano se lee casi como se escribe. La <b>Х</b> es tu <b>j</b>; la <b>В</b> es una v de verdad (los labios tocan los dientes), no como la v española."
   }
+}, {
+  id: "vow-cons", ua: "Голосні і приголосні", en: "Vowels and consonants", es: "Vocales y consonantes",
+  rule: {
+    en: "<b>Голосні</b> (vowels): а, е, и, і, о, у and я, ю, є, ї. All the other letters are <b>приголосні</b> (consonants), й too. <b>ь</b> is neither: it has no sound.",
+    es: "<b>Голосні</b> (vocales): а, е, и, і, о, у y я, ю, є, ї. Todas las demás letras son <b>приголосні</b> (consonantes), también la й. La <b>ь</b> no es ninguna de las dos: no suena."
+  },
+  table: [["голосні", "а е и і о у я ю є ї"], ["приголосні", "б в г ґ д ж з й к л м н п р с т ф х ц ч ш щ"], ["ь", "—"]],
+  cmp: {
+    en: "Like a, e, i, o, u in English, plus и and the four «й + vowel» letters я, ю, є, ї.",
+    es: "Como a, e, i, o, u en español. El ucraniano tiene dos «i» (и, і) y cuatro vocales con «й» delante: я, ю, є, ї."
+  }
 }],
 "0.2": [{
   id: "vowels", game: "q0", ua: "Голосні та наголос", en: "Vowels and stress", es: "Vocales y acento",
@@ -28,6 +39,17 @@ const GRAMMAR = {
   cmp: {
     en: "In English the stress is never written either, so learn each word with its stress (the word list shows it).",
     es: "En español escribimos la tilde (café), en ucraniano no: los libros y el vocabulario lo marcan para ayudarte. El acento también puede moverse: сестра → сестри."
+  }
+}, {
+  id: "apostrophe", ua: "Апостроф", en: "The apostrophe", es: "El apóstrofo",
+  rule: {
+    en: "The apostrophe <b>'</b> comes after <b>б, п, в, м, ф</b> (and <b>р</b> at the end of a syllable) before <b>я, ю, є, ї</b>. It shows that you say a <b>й</b>: п'ять [p-yat'], not a soft п. No apostrophe when another consonant comes before: свято, цвях.",
+    es: "El apóstrofo <b>'</b> va después de <b>б, п, в, м, ф</b> (y de <b>р</b> al final de sílaba) delante de <b>я, ю, є, ї</b>. Indica que se pronuncia una <b>й</b>: п'ять [p-yat'], no una п suave. No se escribe si antes hay otra consonante: свято, цвях."
+  },
+  ex: [["п'ять", "five", "cinco"], ["сім'я", "family", "la familia"], ["комп'ютер", "computer", "la computadora"], ["ім'я", "name", "el nombre"]],
+  cmp: {
+    en: "Read it as a tiny break: м'ясо is [m-yaso].",
+    es: "Léelo como una pequeña pausa: м'ясо suena [m-yáso], no [miáso]."
   }
 }],
 "0.3": [{
@@ -78,6 +100,17 @@ const GRAMMAR = {
     en: "English mostly uses one word (doctor, teacher) for both. Ukrainian, like many languages, has a female form.",
     es: "Como médico → médica o profesor → profesora: el femenino tiene su propia terminación."
   }
+}, {
+  id: "khto-shcho", ua: "Хто це? Що це?", en: "Who is it? What is it?", es: "¿Quién es? ¿Qué es?",
+  rule: {
+    en: "<b>Хто це?</b> for people and animals, <b>Що це?</b> for things, places and ideas. The answer starts the same way: <b>Це</b> лікар. <b>Це</b> вікно.",
+    es: "<b>Хто це?</b> para personas y animales, <b>Що це?</b> para cosas, lugares e ideas. La respuesta empieza igual: <b>Це</b> лікар. <b>Це</b> вікно."
+  },
+  table: [["Хто це?", "лікар, студентка, мама, кіт"], ["Що це?", "вікно, ручка, музика, Україна"]],
+  cmp: {
+    en: "Like who? and what?, but animals take хто too: Хто це? — Це кіт.",
+    es: "Como ¿quién? y ¿qué?, pero con animales se usa хто: Хто це? — Це кіт."
+  }
 }],
 "0.6": [{
   id: "numbers", game: "q0", ua: "Числа 0–100", en: "Numbers 0–100", es: "Números 0–100",
@@ -87,6 +120,7 @@ const GRAMMAR = {
   },
   rich: true,
   table: [["<span class=gn>11</span>", "оди<span class=e-n>надцять</span>", "<span class=gn>10</span>", "десять"], ["<span class=gn>12</span>", "два<span class=e-n>надцять</span>", "<span class=gn>20</span>", "два<span class=e-d>дцять</span>"], ["<span class=gn>13</span>", "три<span class=e-n>надцять</span>", "<span class=gn>30</span>", "три<span class=e-d>дцять</span>"], ["<span class=gn>14</span>", "чотир<span class=e-n>надцять</span>", "<span class=gn>40</span>", "<span class=e-x>сорок</span>"], ["<span class=gn>15</span>", "п'ят<span class=e-n>надцять</span>", "<span class=gn>50</span>", "п'ят<span class=e-ds>десят</span>"], ["<span class=gn>16</span>", "шіст<span class=e-n>надцять</span>", "<span class=gn>60</span>", "шіст<span class=e-ds>десят</span>"], ["<span class=gn>17</span>", "сім<span class=e-n>надцять</span>", "<span class=gn>70</span>", "сім<span class=e-ds>десят</span>"], ["<span class=gn>18</span>", "вісім<span class=e-n>надцять</span>", "<span class=gn>80</span>", "вісім<span class=e-ds>десят</span>"], ["<span class=gn>19</span>", "дев'ят<span class=e-n>надцять</span>", "<span class=gn>90</span>", "<span class=e-x>дев'яносто</span>"], ["", "", "<span class=gn>100</span>", "<span class=e-x>сто</span>"]],
+  ex: [["Двадцять три плюс сімдесят сім дорівнює сто.", "23 + 77 = 100: 23 plus 77 equals 100.", "23 + 77 = 100: 23 más 77 es igual a 100."], ["Сто мінус десять дорівнює дев'яносто.", "100 − 10 = 90: 100 minus 10 equals 90.", "100 − 10 = 90: 100 menos 10 es igual a 90."]],
   cmp: {
     en: "Like thir<b>teen</b> and thir<b>ty</b>: listen carefully to -надцять (teen) and -дцять (ty).",
     es: "Cuidado con trece y treinta: тринадцять (13) y тридцять (30) se parecen mucho."
