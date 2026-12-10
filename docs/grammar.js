@@ -100,17 +100,6 @@ const GRAMMAR = {
     en: "English mostly uses one word (doctor, teacher) for both. Ukrainian, like many languages, has a female form.",
     es: "Como médico → médica o profesor → profesora: el femenino tiene su propia terminación."
   }
-}, {
-  id: "khto-shcho", ua: "Хто це? Що це?", en: "Who is it? What is it?", es: "¿Quién es? ¿Qué es?",
-  rule: {
-    en: "<b>Хто це?</b> for people and animals, <b>Що це?</b> for things, places and ideas. The answer starts the same way: <b>Це</b> лікар. <b>Це</b> вікно.",
-    es: "<b>Хто це?</b> para personas y animales, <b>Що це?</b> para cosas, lugares e ideas. La respuesta empieza igual: <b>Це</b> лікар. <b>Це</b> вікно."
-  },
-  table: [["Хто це?", "лікар, студентка, мама, кіт"], ["Що це?", "вікно, ручка, музика, Україна"]],
-  cmp: {
-    en: "Like who? and what?, but animals take хто too: Хто це? — Це кіт.",
-    es: "Como ¿quién? y ¿qué?, pero con animales se usa хто: Хто це? — Це кіт."
-  }
 }],
 "0.6": [{
   id: "numbers", game: "q0", ua: "Числа 0–100", en: "Numbers 0–100", es: "Números 0–100",
@@ -120,7 +109,6 @@ const GRAMMAR = {
   },
   rich: true,
   table: [["<span class=gn>11</span>", "оди<span class=e-n>надцять</span>", "<span class=gn>10</span>", "десять"], ["<span class=gn>12</span>", "два<span class=e-n>надцять</span>", "<span class=gn>20</span>", "два<span class=e-d>дцять</span>"], ["<span class=gn>13</span>", "три<span class=e-n>надцять</span>", "<span class=gn>30</span>", "три<span class=e-d>дцять</span>"], ["<span class=gn>14</span>", "чотир<span class=e-n>надцять</span>", "<span class=gn>40</span>", "<span class=e-x>сорок</span>"], ["<span class=gn>15</span>", "п'ят<span class=e-n>надцять</span>", "<span class=gn>50</span>", "п'ят<span class=e-ds>десят</span>"], ["<span class=gn>16</span>", "шіст<span class=e-n>надцять</span>", "<span class=gn>60</span>", "шіст<span class=e-ds>десят</span>"], ["<span class=gn>17</span>", "сім<span class=e-n>надцять</span>", "<span class=gn>70</span>", "сім<span class=e-ds>десят</span>"], ["<span class=gn>18</span>", "вісім<span class=e-n>надцять</span>", "<span class=gn>80</span>", "вісім<span class=e-ds>десят</span>"], ["<span class=gn>19</span>", "дев'ят<span class=e-n>надцять</span>", "<span class=gn>90</span>", "<span class=e-x>дев'яносто</span>"], ["", "", "<span class=gn>100</span>", "<span class=e-x>сто</span>"]],
-  ex: [["Двадцять три плюс сімдесят сім дорівнює сто.", "23 + 77 = 100: 23 plus 77 equals 100.", "23 + 77 = 100: 23 más 77 es igual a 100."], ["Сто мінус десять дорівнює дев'яносто.", "100 − 10 = 90: 100 minus 10 equals 90.", "100 − 10 = 90: 100 menos 10 es igual a 90."]],
   cmp: {
     en: "Like thir<b>teen</b> and thir<b>ty</b>: listen carefully to -надцять (teen) and -дцять (ty).",
     es: "Cuidado con trece y treinta: тринадцять (13) y тридцять (30) se parecen mucho."
