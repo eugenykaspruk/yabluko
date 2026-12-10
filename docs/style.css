@@ -385,10 +385,18 @@ textarea.kbtext:focus{outline:none;border-color:var(--ink)}
 .sol-teo{position:absolute;right:10px;top:-12px;height:64px}
 .gcmp{overflow:hidden}
 .sol-cmp{float:right;height:58px;margin:-4px -4px 4px 8px}
-.fb .sol-fb{display:inline-block;height:30px;width:auto;vertical-align:-9px;margin:-6px 6px -4px 0}
 .res{text-align:center}
 .sol-res{height:92px;margin:4px auto 8px}
 .empty .sol-res{height:92px;margin:0 auto 10px}
 .today.empty-t{align-items:center}
 .sol-empty{height:64px;flex:0 0 auto;margin-right:4px}
 .mode .sol-ic{height:30px;width:auto;display:inline-block}
+.sbar{position:relative;padding-top:30px;margin-bottom:12px}
+.sbar .progress{margin-bottom:0}
+.sbar .progress div{transition:width .6s ease}
+.sol-run{position:absolute;bottom:2px;height:30px;width:auto;transition:left .6s ease}
+.sol-today{height:58px;width:auto;flex:0 0 auto;margin:-6px 0}
+.sol-done{height:48px;width:auto;flex:0 0 auto}
+.sol-today{filter:drop-shadow(0 0 1.5px rgba(255,237,216,.9))}
+:root[data-theme="dark"] .sol{filter:drop-shadow(0 0 1.5px rgba(255,237,216,.55))}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sol{filter:drop-shadow(0 0 1.5px rgba(255,237,216,.55))}}

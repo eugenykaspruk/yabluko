@@ -270,6 +270,18 @@ function wireSpeak(root){ root.querySelectorAll("[data-say]").forEach(b => b.onc
 /* =====================================================================
    LOGIN
    ===================================================================== */
+/* Progress bar with Sol walking along it. key keeps the last position so the bird moves on from there. */
+const PBAR_LAST = {};
+const BLEFT = p => `calc(${p}% - ${(p * 0.4).toFixed(1)}px)`;   // bird is ~40px wide: keep it inside the bar
+function PBAR(pct, key){
+  pct = Math.max(0, Math.min(100, pct || 0));
+  const from = key in PBAR_LAST && PBAR_LAST[key] <= pct ? PBAR_LAST[key] : pct; PBAR_LAST[key] = pct;
+  setTimeout(animBars, 30);
+  return `<div class="sbar"><div class="progress"><div style="width:${from}%" data-to="${pct}"></div></div>${SOL("side", "sol-run").replace("<img ", `<img style="left:${BLEFT(from)}" data-to="${pct}" `)}</div>`;
+}
+function animBars(){ document.querySelectorAll(".sbar [data-to]").forEach(e => { if (e.tagName === "IMG") e.style.left = BLEFT(+e.dataset.to); else e.style.width = e.dataset.to + "%"; }); }
+function setBar(root, pct, key){ const b = root.querySelector(".sbar"); if (!b) return; PBAR_LAST[key] = pct;
+  b.querySelectorAll("[data-to]").forEach(e => e.dataset.to = pct); animBars(); }
 /* Sol, the bird mascot. Poses: front (hello), side (well done / empty), flapping (watch out / wrong),
    magnifying (theory), writing (writing practice). */
 const SOL = (pose, cls = "") => `<img class="sol ${cls}" src="img/sol/${pose}.webp?v=${window.APP_V || ""}" alt="" aria-hidden="true">`;
@@ -490,8 +502,8 @@ function renderHome(){
   const met = d.filter(w => cards.has(w.id)).length;
   let today;
   if (!d.length) today = `<div class="today empty-t">${SOL("side", "sol-empty")}<div><b>Ще немає слів</b><span>${I("Слова з'являться після першого заняття.", "Words appear after your first class.")}</span></div></div>`;
-  else if (n) today = `<button class="today" id="start"><span class="tnum">${n}</span><span class="tlbl">${Ls("на сьогодні", "words today")}</span><span class="tgo">Почати ▶</span></button>`;
-  else today = `<div class="today done-t"><span class="tnum">✓</span><span class="tlbl">${Ls("Усе на сьогодні", "All done today")}</span>${met >= 4 ? `<button class="more-btn" id="extra">${Ls("Ще трохи", "A bit more")}</button>` : ""}</div>`;
+  else if (n) today = `<button class="today" id="start"><span class="tnum">${n}</span><span class="tlbl">${Ls("на сьогодні", "words today")}</span>${SOL("front", "sol-today")}<span class="tgo">Почати ▶</span></button>`;
+  else today = `<div class="today done-t">${SOL("side", "sol-done")}<span class="tlbl">${Ls("Усе на сьогодні", "All done today")}</span>${met >= 4 ? `<button class="more-btn" id="extra">${Ls("Ще трохи", "A bit more")}</button>` : ""}</div>`;
   el.innerHTML = balanceBanner() + today + `
     <h3 class="sec">${STAGE >= 1 ? "Уроки" : `Уроки <small>${X("Lessons")}</small>`}</h3>
     <div class="lessons">${open.slice(0, 3).map(lessonRow).join("")}
@@ -652,7 +664,7 @@ function toMenu(){ goHome(); }
 function rheader(){
   const pct = Math.round(rs.done / Math.max(1, rs.total) * 100);
   return `<div class="top"><button id="quit">← Назад</button><span>${rs.done+1} / ${rs.total}</span>${rs.view==="cards" ? `<button id="flip">${rs.dir==="ua" ? "UA → EN" : "EN → UA"}</button>` : "<span></span>"}</div>
-    <div class="progress"><div style="width:${pct}%"></div></div>`;
+    ${PBAR(pct, "drill")}`;
 }
 
 /* flashcards */
@@ -916,15 +928,15 @@ const GNAME = new Proxy({}, { get: (_, k) => STAGE >= 2 ? GNAME_UA[k] : X(GNAME_
 function feedback(a, w){
   const sol = `<b>${esc(ST(w.ua))}</b>`; let html;
   if (rs.mode === "gender") {
-    html = a.kind === "ok" ? `<div class="fb ok">${SOL("side", "sol-fb")}Правильно! <b>${esc(ST(rs.q.form))}</b> — ${GNAME[rs.q.g]}</div>`
-      : `<div class="fb bad">${SOL("flapping", "sol-fb")}<b>${esc(ST(rs.q.form))}</b> — ${GNAME[rs.q.g]}<br><span class="note">${I("Повториться в кінці.", "Comes back at the end.")}</span></div>`;
+    html = a.kind === "ok" ? `<div class="fb ok">✅ Правильно! <b>${esc(ST(rs.q.form))}</b> — ${GNAME[rs.q.g]}</div>`
+      : `<div class="fb bad">❌ <b>${esc(ST(rs.q.form))}</b> — ${GNAME[rs.q.g]}<br><span class="note">${I("Повториться в кінці.", "Comes back at the end.")}</span></div>`;
   } else if (rs.mode === "stress") {
-    html = a.kind === "ok" ? `<div class="fb ok">${SOL("side", "sol-fb")}Правильно! ${esc(ST(rs.q.word))}</div>` : `<div class="fb bad">${SOL("flapping", "sol-fb")}${I("Правильно:", "It's")} <b>${esc(ST(rs.q.word))}</b><br><span class="note">${I("Повториться в кінці.", "Comes back at the end.")}</span></div>`;
+    html = a.kind === "ok" ? `<div class="fb ok">✅ Правильно! ${esc(ST(rs.q.word))}</div>` : `<div class="fb bad">❌ ${I("Правильно:", "It's")} <b>${esc(ST(rs.q.word))}</b><br><span class="note">${I("Повториться в кінці.", "Comes back at the end.")}</span></div>`;
   } else if (a.kind === "ok") html = a.syn
-      ? `<div class="fb ok">${SOL("side", "sol-fb")}Правильно! <b>${esc(ST(a.syn.ua))}</b> · ${I("також:", "also:")} ${sol}</div>`
-      : `<div class="fb ok">${SOL("side", "sol-fb")}Правильно! ${rs.mode === "type" ? sol : sol + " = " + esc(w.en)}</div>`;
+      ? `<div class="fb ok">✅ Правильно! <b>${esc(ST(a.syn.ua))}</b> · ${I("також:", "also:")} ${sol}</div>`
+      : `<div class="fb ok">✅ Правильно! ${rs.mode === "type" ? sol : sol + " = " + esc(w.en)}</div>`;
   else if (a.kind === "near") html = `<div class="fb near">🟠 Майже! ${a.why === "iy" ? I("Зверни увагу на <b>и</b> та <b>і</b>.", "Watch <b>и</b> and <b>і</b>.") : a.why === "case" ? I("Зверни увагу на великі літери.", "Watch the capital letters.") : I("Маленька помилка.", "Small typo.")} ${I("Правильно:", "Correct:")} ${sol}</div>`;
-  else html = `<div class="fb bad">${SOL("flapping", "sol-fb")}${I("Правильна відповідь:", "Correct:")} ${sol} = ${esc(w.en)}<br><span class="note">${I("Повториться в кінці.", "Comes back at the end.")}</span></div>`;
+  else html = `<div class="fb bad">❌ ${I("Правильна відповідь:", "Correct:")} ${sol} = ${esc(w.en)}<br><span class="note">${I("Повториться в кінці.", "Comes back at the end.")}</span></div>`;
   return html + `<div class="row"><button class="btn" id="next">Далі →</button></div>`;
 }
 function advance(){ rs.done++; rs.cur = rs.queue.shift() || null; prepQuestion(); renderDrill(); }
@@ -1061,11 +1073,12 @@ function nextBtn(box, l, k, strong){
 }
 function gWords(box, l){
   let deckL = l.words.map((w, idx) => [ST(w[0]), w[1], w[0], idx]), i = 0;
-  box.innerHTML = `<p class="note" style="margin:0 0 10px">${I("Прочитай кожне слово вголос і натисни на картку. Нові слова також додаються до щоденного повторення.", "Read each word aloud, then tap the card. New words also go into your daily review.")}</p>
+  const wpct = () => gamePctFrom(prog[l.code] || {}, l, "words");
+  box.innerHTML = `${PBAR(wpct(), l.code + "w")}<p class="note" style="margin:0 0 10px">${I("Прочитай кожне слово вголос і натисни на картку. Нові слова також додаються до щоденного повторення.", "Read each word aloud, then tap the card. New words also go into your daily review.")}</p>
     <div class="card" id="wc" style="cursor:pointer"><div class="meta" id="wpos"></div><div class="front" id="wf"></div><div class="backtxt hidden" id="wb"></div></div>
     <div class="row two"><button class="btn ghost" id="wprev">←</button><button class="btn" id="wnext">→</button></div>`;
   function show(){ const [ua, en] = deckL[i]; $("#wf").textContent = ua; $("#wb").textContent = en; $("#wb").classList.add("hidden");
-    $("#wpos").textContent = `${i+1} / ${deckL.length}`; markItem(l.code, "w#" + deckL[i][3]); }
+    $("#wpos").textContent = `${i+1} / ${deckL.length}`; markItem(l.code, "w#" + deckL[i][3]); setBar(box, wpct(), l.code + "w"); }
   $("#wc").onclick = () => { $("#wb").classList.toggle("hidden"); speak(deckL[i][2]); };
   $("#wnext").onclick = () => { i = (i+1) % deckL.length; show(); };
   $("#wprev").onclick = () => { i = (i-1+deckL.length) % deckL.length; show(); };
@@ -1073,13 +1086,13 @@ function gWords(box, l){
 }
 function gPairs(box, l, spec = l.pairs, key = "p"){
   const P = spec.items.map(x => [ST(X(x[0])), ST(X(x[1]))]);
-  box.innerHTML = `<p class="note" style="margin:0 0 10px">${HU(spec.hint || "")}</p><div class="match"><div class="col" id="mL"></div><div class="col" id="mR"></div></div><div class="status" id="mFb"></div>`;
+  box.innerHTML = `${PBAR(0, l.code + key)}<p class="note" style="margin:0 0 10px">${HU(spec.hint || "")}</p><div class="match"><div class="col" id="mL"></div><div class="col" id="mR"></div></div><div class="status" id="mFb"></div>`;
   let sel = null, done = 0, tries = 0;
   function tile(t, i, s){ const b = document.createElement("button"); b.className = "tile"; b.textContent = t; b.dataset.i = i; b.dataset.s = s;
     b.onclick = () => { if (b.classList.contains("done")) return;
       if (!sel || sel.dataset.s === s) { if (sel) sel.classList.remove("sel"); sel = b; b.classList.add("sel"); return; }
       tries++;
-      if (sel.dataset.i === b.dataset.i) { [sel, b].forEach(x => { x.classList.remove("sel"); x.classList.add("done"); }); done++; markItem(l.code, key + "#" + b.dataset.i); sel = null;
+      if (sel.dataset.i === b.dataset.i) { [sel, b].forEach(x => { x.classList.remove("sel"); x.classList.add("done"); }); done++; markItem(l.code, key + "#" + b.dataset.i); sel = null; setBar(box, done / P.length * 100, l.code + key);
         if (done === P.length) { $("#mFb").textContent = STAGE >= 2 ? `Чудово! Усі пари. Спроб: ${tries}.` : "Чудово! " + F("All pairs in {0} tries.", tries);
           const nb = $("#gnext"); nb.classList.replace("ghost", "blue"); nb.scrollIntoView({ behavior: "smooth", block: "center" }); }
       } else { const a = sel; [a, b].forEach(x => x.classList.add("wrong")); setTimeout(() => [a, b].forEach(x => x.classList.remove("wrong", "sel")), 350); sel = null; } };
@@ -1109,7 +1122,7 @@ function gQuiz(box, l, qi, spec, key){
       const low = o.charAt(0).toLowerCase() + o.slice(1);
       return CASE_PRON.has(plain(low)) && !/^Ва[смш]/.test(o) ? low : o; };
     const ans = fit(X(ans0)); let opts = (own || Q.opts).map(o => ST(fit(X(o)))); if (!Q.fixed) opts = shuffle(opts);
-    box.innerHTML = `<div class="progress"><div style="width:${i / order.length * 100}%"></div></div>
+    box.innerHTML = `${PBAR(i / order.length * 100, K)}
       <p class="note" style="margin:0 0 6px">${HU(Q.hint || "")}</p>
       <div class="q">${ST(q).replace(/<span class=wrong>([^<]*)<\/span>___/, '<span class="gap wrong"><s>$1</s></span>').replace("___", '<span class="gap">&nbsp;</span>').replace(/class=sub/g, 'class="sub2"')}</div>
       <div class="chips">${opts.map(o => `<button class="opt" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="qfb"></div>`;
@@ -1120,7 +1133,7 @@ function gQuiz(box, l, qi, spec, key){
       if (!ok) box.querySelectorAll("[data-o]").forEach(x => { if (plain(x.dataset.o) === plain(ans)) x.classList.add("ok"); });
       const sans = SA(l.code, ST(ans)), full = ST(q).replace(/<span[^>]*>[^<]*<\/span>/g, "").replace("___", sans).trim();
       const topic = key ? null : (GRAMMAR[l.code] || []).find(t => t.game === K);
-      $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${SOL(ok ? "side" : "flapping", "sol-fb")}${ok ? "Правильно! " : ""}${q.includes("___") ? esc(full) : I("Відповідь: ", "Answer: ") + "<b>" + esc(sans) + "</b>"}
+      $("#qfb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}">${ok ? "✅ Правильно! " : "❌ "}${q.includes("___") ? esc(full) : I("Відповідь: ", "Answer: ") + "<b>" + esc(sans) + "</b>"}
           ${!ok && topic ? `<br><button class="linkbtn" id="qrule">📖 ${L("Правило", "See the rule")}</button>` : ""}</div>
         <div class="row"><button class="btn" id="qn">Далі →</button></div>`;
       if ($("#qrule")) $("#qrule").onclick = () => { view.gfocus = topic.id; setTab(l, "teo"); renderLesson(); };
@@ -1152,7 +1165,7 @@ function gOrder(box, l, Q, K){
     let pool, picked = [], done = false;
     do { pool = shuffle(tiles.map((t, n) => n)); } while (tiles.length > 1 && acc.some(s => norm(pool.map(n => tiles[n])) === norm(words(s))));
     function paint(){
-      box.innerHTML = `<div class="progress"><div style="width:${i / order.length * 100}%"></div></div>
+      box.innerHTML = `${PBAR(i / order.length * 100, K)}
         <p class="note" style="margin:0 0 6px">${HU(Q.hint || "")}</p>
         <div class="oline ${done ? (done.ok ? "ok" : "bad") : ""}">${picked.map(n => `<button class="otile" data-p="${n}" ${done ? "disabled" : ""}>${esc(tiles[n])}</button>`).join("") || `<span class="oph">${I("Натискай на слова", "Tap the words")}</span>`}</div>
         <div class="opool">${pool.map(n => `<button class="otile ${picked.includes(n) ? "used" : ""}" data-n="${n}" ${picked.includes(n) || done ? "disabled" : ""}>${esc(tiles[n])}</button>`).join("")}</div>
@@ -1169,7 +1182,7 @@ function gOrder(box, l, Q, K){
       const ok = !!hit; if (ok) { score++; markItem(l.code, K + "#" + idx); }
       const shown = hit || main, also = acc.filter(s => s !== shown);
       speak(plain(shown));
-      done = { ok, html: `<div class="fb ${ok ? "ok" : "bad"}">${SOL(ok ? "side" : "flapping", "sol-fb")}${ok ? "Правильно! " : ""}${esc(SA(l.code, ST(shown)))}
+      done = { ok, html: `<div class="fb ${ok ? "ok" : "bad"}">${ok ? "✅ Правильно! " : "❌ "}${esc(SA(l.code, ST(shown)))}
         ${also.length ? `<div class="oalso">${L("Теж правильно", "Also correct")}: ${also.map(s => esc(SA(l.code, ST(s)))).join(" · ")}</div>` : ""}</div>
         <div class="row"><button class="btn" id="qn">Далі →</button></div>` };
       paint();
