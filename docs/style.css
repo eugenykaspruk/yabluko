@@ -397,6 +397,3 @@ textarea.kbtext:focus{outline:none;border-color:var(--ink)}
 .sol-run{position:absolute;bottom:2px;height:30px;width:auto;transition:left .6s ease}
 .sol-today{height:58px;width:auto;flex:0 0 auto;margin:-6px 0}
 .sol-done{height:48px;width:auto;flex:0 0 auto}
-.sol-today{filter:drop-shadow(0 0 1.5px rgba(255,237,216,.9))}
-:root[data-theme="dark"] .sol{filter:drop-shadow(1.5px 0 0 #FFEDD8) drop-shadow(-1.5px 0 0 #FFEDD8) drop-shadow(0 1.5px 0 #FFEDD8) drop-shadow(0 -1.5px 0 #FFEDD8)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sol{filter:drop-shadow(1.5px 0 0 #FFEDD8) drop-shadow(-1.5px 0 0 #FFEDD8) drop-shadow(0 1.5px 0 #FFEDD8) drop-shadow(0 -1.5px 0 #FFEDD8)}}

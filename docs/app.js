@@ -292,7 +292,12 @@ function setBar(root, pct, key){ const b = root.querySelector(".sbar"); if (!b) 
   b.querySelectorAll("[data-to]").forEach(e => e.dataset.to = pct); animBars(); }
 /* Sol, the bird mascot. Poses: front (hello), side (well done / empty), flapping (watch out / wrong),
    magnifying (theory), writing (writing practice). */
-const SOL = (pose, cls = "") => `<img class="sol ${cls}" src="img/sol/${pose}.webp?v=${window.APP_V || ""}" alt="" aria-hidden="true">`;
+/* Dark theme (and the blue today card) use copies with a cream outline baked in: a CSS filter smears on iOS while the bird moves */
+const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
+const solSrc = (pose, cls = "") => `img/sol/${pose}${isDark() || cls.includes("sol-today") ? "-o" : ""}.webp?v=${window.APP_V || ""}`;
+const SOL = (pose, cls = "") => `<img class="sol ${cls}" data-pose="${pose}" src="${solSrc(pose, cls)}" alt="" aria-hidden="true">`;
+const solRefresh = () => document.querySelectorAll("img.sol[data-pose]").forEach(i => { i.src = solSrc(i.dataset.pose, i.className); });
+try { matchMedia("(prefers-color-scheme: dark)").addEventListener("change", solRefresh); } catch(e){}
 function renderLogin(msg){
   if (location.hash === "#keyboard") return renderKeyboard();
   $("#app").className = "wrap";
@@ -555,6 +560,7 @@ function getTheme(){ try { return localStorage.getItem("theme") || "auto"; } cat
 function setTheme(t){
   try { t === "auto" ? localStorage.removeItem("theme") : localStorage.setItem("theme", t); } catch(e){}
   if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t;
+  solRefresh();
 }
 function openSettings(page){
   const back = `<button class="setback" id="sback">← ${L("Налаштування", "Settings")}</button>`;
